@@ -39,3 +39,4 @@ Desktop.ini
 # Datagen cache (deterministic noise)
 common/src/generated/resources/.cache/
 
+.tmp_mc_assets/
