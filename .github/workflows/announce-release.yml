@@ -1,0 +1,67 @@
+name: Announce release
+
+# Runs when you publish a GitHub release (tag like v1.2.3).
+# Posts an announcement with changelog and download links to the Discord
+# mod-updates channel. Nothing is uploaded: CurseForge and Modrinth are
+# published by hand. Needs the repository secret DISCORD_RELEASES_WEBHOOK.
+# Optional repository variable DISCORD_ROLE_ID pings that role.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Announce on Discord
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_RELEASES_WEBHOOK }}
+          ROLE_ID: ${{ vars.DISCORD_ROLE_ID }}
+          MOD_NAME: "Colorful Redstone"
+          SLUG: colorful-redstone
+          CF_URL: https://www.curseforge.com/minecraft/mc-mods/colorful-redstone
+          MR_URL: https://modrinth.com/mod/colorful-redstone
+          GH_URL: ${{ github.server_url }}/${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name }}
+          TITLE: ${{ github.event.release.name }}
+          PRE: ${{ github.event.release.prerelease }}
+          NOTES: ${{ github.event.release.body }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          e = os.environ
+          version = (e.get("TITLE") or e["TAG"] or "").strip()
+          if not version:
+              version = e.get("TAG", "")
+          notes = (e.get("NOTES") or "").strip()
+          if len(notes) > 1000:
+              notes = notes[:1000].rsplit("\n", 1)[0] + "\n…"
+          icon = None
+          try:
+              req = urllib.request.Request("https://api.modrinth.com/v2/project/" + e["SLUG"],
+                                           headers={"User-Agent": "pasukistudio-release-announcer"})
+              icon = json.load(urllib.request.urlopen(req, timeout=10)).get("icon_url")
+          except Exception:
+              pass
+          embed = {
+              "title": f"{e['MOD_NAME']} {version}" + (" (beta)" if e.get("PRE") == "true" else ""),
+              "url": e["MR_URL"],
+              "description": (notes or "A new version is available.") + "\n\n**Download**\n"
+                             f"[CurseForge]({e['CF_URL']}) · [Modrinth]({e['MR_URL']}) · [Source]({e['GH_URL']})",
+              "color": 0x1BD96A,
+          }
+          if icon:
+              embed["thumbnail"] = {"url": icon}
+          role = (e.get("ROLE_ID") or "").strip()
+          payload = {
+              "username": "Pasuki Studio Releases",
+              "content": (f"<@&{role}> " if role else "") + f"**{e['MOD_NAME']}** has a new version!",
+              "allowed_mentions": {"roles": [role] if role else []},
+              "embeds": [embed],
+          }
+          req = urllib.request.Request(e["DISCORD_WEBHOOK"], data=json.dumps(payload).encode(),
+                                       headers={"Content-Type": "application/json", "User-Agent": "pasukistudio-release-announcer"})
+          urllib.request.urlopen(req)
+          PY
