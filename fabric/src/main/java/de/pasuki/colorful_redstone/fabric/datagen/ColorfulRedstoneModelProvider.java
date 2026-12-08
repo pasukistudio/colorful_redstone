@@ -247,7 +247,7 @@ public class ColorfulRedstoneModelProvider implements DataProvider {
     }
 
     private static JsonObject loadExampleBlockModel(String modelName) {
-        String resourcePath = "/example/models/block/" + modelName + ".json";
+        String resourcePath = "/assets/minecraft/models/block/" + modelName + ".json";
         try (InputStream in = ColorfulRedstoneModelProvider.class.getResourceAsStream(resourcePath)) {
             if (in == null) {
                 throw new IllegalStateException("Missing example model resource: " + resourcePath);
