@@ -6,9 +6,9 @@ import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.SignalGetter;
-import net.minecraft.world.level.block.RedStoneWireBlock;
 import net.minecraft.world.level.block.RepeaterBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -23,6 +23,11 @@ public class ColoredRepeaterBlock extends RepeaterBlock {
         super(properties);
         this.color = color;
         this.poweredParticle = createParticle(color);
+    }
+
+    // Overrides NeoForge's IBlockExtension method, so dust connects the same way on both loaders.
+    public boolean canConnectRedstone(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        return direction != null && state.getValue(FACING).getAxis() == direction.getAxis();
     }
 
     public DyeColor getColor() {
@@ -48,8 +53,8 @@ public class ColoredRepeaterBlock extends RepeaterBlock {
         Direction left = facing.getClockWise();
         Direction right = facing.getCounterClockWise();
 
-        int leftSignal = getSideSignal(level, pos.relative(left), left);
-        int rightSignal = getSideSignal(level, pos.relative(right), right);
+        int leftSignal = ColoredSignalUtil.sideSignal(level, pos.relative(left), left, color, sideInputDiodesOnly());
+        int rightSignal = ColoredSignalUtil.sideSignal(level, pos.relative(right), right, color, sideInputDiodesOnly());
         return Math.max(leftSignal, rightSignal);
     }
 
@@ -62,20 +67,6 @@ public class ColoredRepeaterBlock extends RepeaterBlock {
         Direction facing = state.getValue(FACING);
         double xOffset = random.nextBoolean() ? -0.12D : 0.12D;
         spawnRelative(level, pos, facing, random, poweredParticle, xOffset, -0.10D, 0.18D);
-    }
-
-    private int getSideSignal(SignalGetter level, BlockPos sidePos, Direction towardSide) {
-        BlockState sideState = level.getBlockState(sidePos);
-
-        if (ColoredSignalUtil.isDifferentColoredComponent(sideState, color)) {
-            return 0;
-        }
-
-        int signal = sideState.getSignal(level, sidePos, towardSide);
-        if (sideState.getBlock() instanceof RedStoneWireBlock) {
-            signal = Math.max(signal, sideState.getValue(RedStoneWireBlock.POWER));
-        }
-        return signal;
     }
 
     private static DustParticleOptions createParticle(DyeColor color) {
