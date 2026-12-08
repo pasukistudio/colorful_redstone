@@ -169,7 +169,7 @@ public abstract class RedStoneWireBlockMixin {
                     continue;
                 }
 
-                int signal = level.getSignal(neighborPos, direction.getOpposite());
+                int signal = level.getSignal(neighborPos, direction);
                 if (signal > maxExternalSignal) {
                     maxExternalSignal = signal;
                 }

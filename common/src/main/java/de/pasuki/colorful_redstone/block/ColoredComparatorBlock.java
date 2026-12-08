@@ -25,7 +25,7 @@ public class ColoredComparatorBlock extends ComparatorBlock {
 
     @Override
     protected int getInputSignal(Level level, BlockPos pos, BlockState state) {
-        Direction inputDirection = state.getValue(FACING).getOpposite();
+        Direction inputDirection = state.getValue(FACING);
         BlockPos inputPos = pos.relative(inputDirection);
         BlockState inputState = level.getBlockState(inputPos);
 
