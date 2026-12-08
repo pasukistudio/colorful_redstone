@@ -11,7 +11,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.ComparatorBlock;
-import net.minecraft.world.level.block.RedStoneWireBlock;
+import net.minecraft.world.level.block.RedstoneWireBlock;
 import net.minecraft.world.level.block.RedstoneTorchBlock;
 import net.minecraft.world.level.block.RedstoneWallTorchBlock;
 import net.minecraft.world.level.block.RepeaterBlock;
@@ -23,13 +23,13 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(RedStoneWireBlock.class)
+@Mixin(RedstoneWireBlock.class)
 public abstract class RedStoneWireBlockMixin {
     @Shadow
     private boolean shouldSignal;
 
     @Shadow
-    private static boolean shouldConnectTo(BlockState state, Direction direction) {
+    private static boolean shouldConnectTo(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
         throw new AssertionError();
     }
 
@@ -37,8 +37,8 @@ public abstract class RedStoneWireBlockMixin {
         return state.isFaceSturdy(level, pos, Direction.UP);
     }
 
-    @Inject(method = "shouldConnectTo(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;)Z", at = @At("HEAD"), cancellable = true)
-    private static void colorful_redstone$shouldConnectToColoredWires(BlockState state, Direction direction, CallbackInfoReturnable<Boolean> cir) {
+    @Inject(method = "shouldConnectTo(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;)Z", at = @At("HEAD"), cancellable = true)
+    private static void colorful_redstone$shouldConnectToColoredWires(BlockState state, BlockGetter level, BlockPos pos, Direction direction, CallbackInfoReturnable<Boolean> cir) {
         if (state.getBlock() instanceof ColoredRedstoneWireBlock) {
             cir.setReturnValue(true);
             return;
@@ -142,7 +142,7 @@ public abstract class RedStoneWireBlockMixin {
                 BlockState neighborState = level.getBlockState(neighborPos);
 
                 // Wires are handled in the wire-decay pass below, never as direct external power.
-                if (neighborState.getBlock() instanceof RedStoneWireBlock) {
+                if (neighborState.getBlock() instanceof RedstoneWireBlock) {
                     continue;
                 }
 
@@ -160,12 +160,12 @@ public abstract class RedStoneWireBlockMixin {
                 }
                 if (neighborState.getBlock() instanceof ColoredRepeaterBlock coloredRepeater
                         && (coloredRepeater.getColor() != currentColoredWire.getColor()
-                        || !shouldConnectTo(neighborState, direction))) {
+                        || !shouldConnectTo(neighborState, level, neighborPos, direction))) {
                     continue;
                 }
                 if (neighborState.getBlock() instanceof ColoredComparatorBlock coloredComparator
                         && (coloredComparator.getColor() != currentColoredWire.getColor()
-                        || !shouldConnectTo(neighborState, direction))) {
+                        || !shouldConnectTo(neighborState, level, neighborPos, direction))) {
                     continue;
                 }
 

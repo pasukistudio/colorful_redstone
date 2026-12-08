@@ -8,7 +8,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.SignalGetter;
-import net.minecraft.world.level.block.RedStoneWireBlock;
+import net.minecraft.world.level.block.RedstoneWireBlock;
 import net.minecraft.world.level.block.RepeaterBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -72,8 +72,8 @@ public class ColoredRepeaterBlock extends RepeaterBlock {
         }
 
         int signal = sideState.getSignal(level, sidePos, towardSide);
-        if (sideState.getBlock() instanceof RedStoneWireBlock) {
-            signal = Math.max(signal, sideState.getValue(RedStoneWireBlock.POWER));
+        if (sideState.getBlock() instanceof RedstoneWireBlock) {
+            signal = Math.max(signal, sideState.getValue(RedstoneWireBlock.POWER));
         }
         return signal;
     }

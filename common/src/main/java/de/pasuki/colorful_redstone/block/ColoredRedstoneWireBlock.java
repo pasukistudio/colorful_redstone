@@ -8,12 +8,12 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.RedStoneWireBlock;
+import net.minecraft.world.level.block.RedstoneWireBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.RedstoneSide;
 
-public class ColoredRedstoneWireBlock extends RedStoneWireBlock {
+public class ColoredRedstoneWireBlock extends RedstoneWireBlock {
     private static final float CENTER_PARTICLE_CHANCE = 0.1F;
     private static final float SIDE_PARTICLE_CHANCE = 0.1F;
 

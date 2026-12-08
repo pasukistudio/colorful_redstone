@@ -4,7 +4,7 @@ import de.pasuki.colorful_redstone.block.ColoredRedstoneWireBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.RedStoneWireBlock;
+import net.minecraft.world.level.block.RedstoneWireBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.redstone.RedstoneWireEvaluator;
 import org.spongepowered.asm.mixin.Final;
@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class RedstoneWireEvaluatorMixin {
     @Shadow
     @Final
-    protected RedStoneWireBlock wireBlock;
+    protected RedstoneWireBlock wireBlock;
 
     @Shadow
     protected abstract int getWireSignal(BlockPos pos, BlockState state);
@@ -58,8 +58,8 @@ public abstract class RedstoneWireEvaluatorMixin {
             // Goes through the evaluator so the experimental one can report not yet applied values.
             return getWireSignal(pos, state);
         }
-        if (state.getBlock() instanceof RedStoneWireBlock && !(state.getBlock() instanceof ColoredRedstoneWireBlock)) {
-            return state.getValue(RedStoneWireBlock.POWER);
+        if (state.getBlock() instanceof RedstoneWireBlock && !(state.getBlock() instanceof ColoredRedstoneWireBlock)) {
+            return state.getValue(RedstoneWireBlock.POWER);
         }
         return 0;
     }

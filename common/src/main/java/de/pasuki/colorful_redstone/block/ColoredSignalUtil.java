@@ -6,7 +6,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ComparatorBlock;
-import net.minecraft.world.level.block.RedStoneWireBlock;
+import net.minecraft.world.level.block.RedstoneWireBlock;
 import net.minecraft.world.level.block.RedstoneTorchBlock;
 import net.minecraft.world.level.block.RedstoneWallTorchBlock;
 import net.minecraft.world.level.block.RepeaterBlock;
@@ -57,7 +57,7 @@ final class ColoredSignalUtil {
     }
 
     static boolean isAnyRedstoneComponent(BlockState state) {
-        return state.getBlock() instanceof RedStoneWireBlock
+        return state.getBlock() instanceof RedstoneWireBlock
                 || state.is(Blocks.REDSTONE_BLOCK)
                 || state.getBlock() instanceof RedstoneTorchBlock
                 || state.getBlock() instanceof RedstoneWallTorchBlock
@@ -67,7 +67,7 @@ final class ColoredSignalUtil {
     }
 
     static boolean isVanillaRedstoneComponent(BlockState state) {
-        return (state.getBlock() instanceof RedStoneWireBlock && !(state.getBlock() instanceof ColoredRedstoneWireBlock))
+        return (state.getBlock() instanceof RedstoneWireBlock && !(state.getBlock() instanceof ColoredRedstoneWireBlock))
                 || state.is(Blocks.REDSTONE_BLOCK)
                 || (state.getBlock() instanceof RedstoneTorchBlock && !(state.getBlock() instanceof ColoredRedstoneTorchBlock))
                 || (state.getBlock() instanceof RedstoneWallTorchBlock && !(state.getBlock() instanceof ColoredRedstoneWallTorchBlock))

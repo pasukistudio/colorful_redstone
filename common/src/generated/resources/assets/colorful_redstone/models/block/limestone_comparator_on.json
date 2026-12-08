@@ -127,7 +127,7 @@
         2,
         11
       ],
-      "shade": false,
+      "shade_direction_override": "up",
       "to": [
         6,
         7,
@@ -246,7 +246,7 @@
         2,
         11
       ],
-      "shade": false,
+      "shade_direction_override": "up",
       "to": [
         12,
         7,
@@ -270,7 +270,7 @@
         1.5,
         10.5
       ],
-      "shade": false,
+      "shade_direction_override": "up",
       "to": [
         6.5,
         4.5,
@@ -294,7 +294,7 @@
         7.5,
         10.5
       ],
-      "shade": false,
+      "shade_direction_override": "up",
       "to": [
         6.5,
         10.5,
@@ -318,7 +318,7 @@
         4.5,
         7.5
       ],
-      "shade": false,
+      "shade_direction_override": "up",
       "to": [
         6.5,
         7.5,
@@ -342,7 +342,7 @@
         4.5,
         13.5
       ],
-      "shade": false,
+      "shade_direction_override": "up",
       "to": [
         6.5,
         7.5,
@@ -366,7 +366,7 @@
         4.5,
         10.5
       ],
-      "shade": false,
+      "shade_direction_override": "up",
       "to": [
         3.5,
         7.5,
@@ -390,7 +390,7 @@
         4.5,
         10.5
       ],
-      "shade": false,
+      "shade_direction_override": "up",
       "to": [
         9.5,
         7.5,
@@ -414,7 +414,7 @@
         1.5,
         10.5
       ],
-      "shade": false,
+      "shade_direction_override": "up",
       "to": [
         12.5,
         4.5,
@@ -438,7 +438,7 @@
         7.5,
         10.5
       ],
-      "shade": false,
+      "shade_direction_override": "up",
       "to": [
         12.5,
         10.5,
@@ -462,7 +462,7 @@
         4.5,
         7.5
       ],
-      "shade": false,
+      "shade_direction_override": "up",
       "to": [
         12.5,
         7.5,
@@ -486,7 +486,7 @@
         4.5,
         13.5
       ],
-      "shade": false,
+      "shade_direction_override": "up",
       "to": [
         12.5,
         7.5,
@@ -510,7 +510,7 @@
         4.5,
         10.5
       ],
-      "shade": false,
+      "shade_direction_override": "up",
       "to": [
         9.5,
         7.5,
@@ -534,7 +534,7 @@
         4.5,
         10.5
       ],
-      "shade": false,
+      "shade_direction_override": "up",
       "to": [
         15.5,
         7.5,

@@ -4,7 +4,7 @@ import de.pasuki.colorful_redstone.block.ColoredRedstoneWireBlock;
 import de.pasuki.colorful_redstone.registry.ModBlocks;
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.RedStoneWireBlock;
+import net.minecraft.world.level.block.RedstoneWireBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.neoforged.bus.api.IEventBus;
@@ -18,13 +18,13 @@ public final class ColorfulRedstoneNeoForgeClient {
         @Override
         public int color(BlockState state) {
             return state.getBlock() instanceof ColoredRedstoneWireBlock wire
-                    ? wire.getRenderColor(state.getValue(RedStoneWireBlock.POWER))
+                    ? wire.getRenderColor(state.getValue(RedstoneWireBlock.POWER))
                     : -1;
         }
 
         @Override
         public Set<Property<?>> relevantProperties() {
-            return Set.of(RedStoneWireBlock.POWER);
+            return Set.of(RedstoneWireBlock.POWER);
         }
     };
 
