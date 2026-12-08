@@ -12,7 +12,7 @@ public final class ColorfulRedstoneNeoForge {
         // Run common setup.
         ColorfulRedstone.init();
 
-        if (FMLEnvironment.dist == Dist.CLIENT) {
+        if (FMLEnvironment.getDist() == Dist.CLIENT) {
             ColorfulRedstoneNeoForgeClient.register(modBus);
         }
     }
