@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "colorful_redstone:whitestone_block",
+    "colorful_redstone:orangestone_block",
+    "colorful_redstone:magentastone_block",
+    "colorful_redstone:light_bluestone_block",
+    "colorful_redstone:yellowstone_block",
+    "colorful_redstone:limestone_block",
+    "colorful_redstone:pinkstone_block",
+    "colorful_redstone:graystone_block",
+    "colorful_redstone:light_graystone_block",
+    "colorful_redstone:cyanstone_block",
+    "colorful_redstone:purplestone_block",
+    "colorful_redstone:bluestone_block",
+    "colorful_redstone:brownstone_block",
+    "colorful_redstone:greenstone_block",
+    "colorful_redstone:blackstone_block"
+  ]
+}
