@@ -45,7 +45,9 @@ public final class ModBlocks {
                     new ColoredRedstoneTorchBlock(color, BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_TORCH))));
 
             COLORED_REDSTONE_WALL_TORCHES.put(color, BLOCKS.register(stoneWallTorchId(color), () ->
-                    new ColoredRedstoneWallTorchBlock(color, BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_WALL_TORCH))));
+                    new ColoredRedstoneWallTorchBlock(color, BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_WALL_TORCH)
+                            // The copy keeps the vanilla torch as drop, point it at the colored one.
+                            .dropsLike(COLORED_REDSTONE_TORCHES.get(color).get()))));
 
             COLORED_REDSTONE_REPEATERS.put(color, BLOCKS.register(stoneRepeaterId(color), () ->
                     new ColoredRepeaterBlock(color, BlockBehaviour.Properties.ofFullCopy(Blocks.REPEATER))));
