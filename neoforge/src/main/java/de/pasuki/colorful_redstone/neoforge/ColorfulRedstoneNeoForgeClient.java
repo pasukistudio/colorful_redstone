@@ -3,7 +3,7 @@ package de.pasuki.colorful_redstone.neoforge;
 import de.pasuki.colorful_redstone.block.ColoredRedstoneWireBlock;
 import de.pasuki.colorful_redstone.registry.ModBlocks;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RedStoneWireBlock;
 import net.neoforged.bus.api.IEventBus;
@@ -22,15 +22,15 @@ public final class ColorfulRedstoneNeoForgeClient {
     private static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             ModBlocks.COLORED_REDSTONE_WIRES.values()
-                    .forEach(block -> ItemBlockRenderTypes.setRenderLayer(block.get(), RenderType.cutout()));
+                    .forEach(block -> ItemBlockRenderTypes.setRenderLayer(block.get(), ChunkSectionLayer.CUTOUT));
             ModBlocks.COLORED_REDSTONE_TORCHES.values()
-                    .forEach(block -> ItemBlockRenderTypes.setRenderLayer(block.get(), RenderType.cutout()));
+                    .forEach(block -> ItemBlockRenderTypes.setRenderLayer(block.get(), ChunkSectionLayer.CUTOUT));
             ModBlocks.COLORED_REDSTONE_WALL_TORCHES.values()
-                    .forEach(block -> ItemBlockRenderTypes.setRenderLayer(block.get(), RenderType.cutout()));
+                    .forEach(block -> ItemBlockRenderTypes.setRenderLayer(block.get(), ChunkSectionLayer.CUTOUT));
             ModBlocks.COLORED_REDSTONE_REPEATERS.values()
-                    .forEach(block -> ItemBlockRenderTypes.setRenderLayer(block.get(), RenderType.cutout()));
+                    .forEach(block -> ItemBlockRenderTypes.setRenderLayer(block.get(), ChunkSectionLayer.CUTOUT));
             ModBlocks.COLORED_REDSTONE_COMPARATORS.values()
-                    .forEach(block -> ItemBlockRenderTypes.setRenderLayer(block.get(), RenderType.cutout()));
+                    .forEach(block -> ItemBlockRenderTypes.setRenderLayer(block.get(), ChunkSectionLayer.CUTOUT));
         });
     }
 

@@ -3,9 +3,9 @@ package de.pasuki.colorful_redstone.fabric.client;
 import de.pasuki.colorful_redstone.block.ColoredRedstoneWireBlock;
 import de.pasuki.colorful_redstone.registry.ModBlocks;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RedStoneWireBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -29,11 +29,11 @@ public final class ColorfulRedstoneFabricClient implements ClientModInitializer 
                 .map(supplier -> (Block) supplier.get())
                 .toArray(Block[]::new);
 
-        BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), coloredWireBlocks);
-        BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), coloredTorchBlocks);
-        BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), coloredWallTorchBlocks);
-        BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), coloredRepeaterBlocks);
-        BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), coloredComparatorBlocks);
+        BlockRenderLayerMap.putBlocks(ChunkSectionLayer.CUTOUT, coloredWireBlocks);
+        BlockRenderLayerMap.putBlocks(ChunkSectionLayer.CUTOUT, coloredTorchBlocks);
+        BlockRenderLayerMap.putBlocks(ChunkSectionLayer.CUTOUT, coloredWallTorchBlocks);
+        BlockRenderLayerMap.putBlocks(ChunkSectionLayer.CUTOUT, coloredRepeaterBlocks);
+        BlockRenderLayerMap.putBlocks(ChunkSectionLayer.CUTOUT, coloredComparatorBlocks);
 
         ColorProviderRegistry.BLOCK.register((BlockState state, net.minecraft.world.level.BlockAndTintGetter level, net.minecraft.core.BlockPos pos, int tintIndex) -> {
             if (tintIndex != 0 || !(state.getBlock() instanceof ColoredRedstoneWireBlock coloredWire)) {
