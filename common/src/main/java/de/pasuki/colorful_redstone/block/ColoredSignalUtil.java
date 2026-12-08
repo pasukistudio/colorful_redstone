@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.SignalGetter;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ComparatorBlock;
 import net.minecraft.world.level.block.RedStoneWireBlock;
@@ -12,7 +13,7 @@ import net.minecraft.world.level.block.RedstoneWallTorchBlock;
 import net.minecraft.world.level.block.RepeaterBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
-final class ColoredSignalUtil {
+public final class ColoredSignalUtil {
     private ColoredSignalUtil() {
     }
 
@@ -75,7 +76,22 @@ final class ColoredSignalUtil {
                 || (state.getBlock() instanceof ComparatorBlock && !(state.getBlock() instanceof ColoredComparatorBlock));
     }
 
-    static boolean isDifferentColoredComponent(BlockState state, DyeColor color) {
+    /** Side input of repeaters and comparators, following the vanilla rules and ignoring other colors. */
+    static int sideSignal(SignalGetter level, BlockPos sidePos, Direction towardSide, DyeColor color, boolean diodesOnly) {
+        BlockState state = level.getBlockState(sidePos);
+        if (isDifferentColoredComponent(state, color)) {
+            return 0;
+        }
+        if (!diodesOnly && state.getBlock() instanceof ColoredRedstoneWireBlock) {
+            return state.getValue(RedStoneWireBlock.POWER);
+        }
+        if (!diodesOnly && state.getBlock() instanceof ColoredRedstoneBlock) {
+            return 15;
+        }
+        return level.getControlInputSignal(sidePos, towardSide, diodesOnly);
+    }
+
+    public static boolean isDifferentColoredComponent(BlockState state, DyeColor color) {
         if (state.getBlock() instanceof ColoredRedstoneWireBlock wire) {
             return wire.getColor() != color;
         }
