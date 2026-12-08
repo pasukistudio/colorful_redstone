@@ -31,3 +31,10 @@ allprojects {
         options.release = 25
     }
 }
+
+// The datagen cache is only bookkeeping for the generator and does not belong in the mod jars.
+allprojects {
+    tasks.withType(Jar).configureEach {
+        exclude '.cache/**'
+    }
+}
