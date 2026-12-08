@@ -16,14 +16,14 @@ Adds colored redstone dust, blocks, torches, repeaters, and comparators.
 [[dependencies.colorful_redstone]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.1.0.19-beta,26.1.1)"
+versionRange = "[26.1.1.15-beta,26.1.2)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.colorful_redstone]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.1,26.1.1)"
+versionRange = "[26.1.1,26.1.2)"
 ordering = "NONE"
 side = "BOTH"
 

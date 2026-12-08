@@ -5,7 +5,7 @@
 Colorful Redstone adds full colored variants of redstone components so you can route multiple signal networks side by side without cross-interference.
 
 ## Supported Versions
-- Minecraft: **26.1**
+- Minecraft: **26.1.1**
 - Loaders: **Fabric** and **NeoForge**
 
 ## What This Mod Adds
@@ -65,7 +65,7 @@ Vanilla repeater layout with colored torches as the torch ingredient.
 Vanilla comparator layout with colored torches as the torch ingredient.
 
 ## Installation
-1. Install Minecraft 26.1
+1. Install Minecraft 26.1.1
 2. Install Fabric Loader or NeoForge
 3. Fabric only: install Fabric API and Architectury API (the NeoForge jar already includes Architectury)
 4. Place `Colorful Redstone` in your `mods` folder
