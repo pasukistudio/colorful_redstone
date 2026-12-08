@@ -11,7 +11,7 @@ authors = "Pasuki"
 description = '''
 Adds colored redstone dust, blocks, torches, repeaters, and comparators.
 '''
-logoFile = "colorful_redstone_logo.png"
+iconFile = "colorful_redstone_logo.png"
 
 [[dependencies.colorful_redstone]]
 modId = "neoforge"
@@ -30,7 +30,7 @@ side = "BOTH"
 [[dependencies.colorful_redstone]]
 modId = "architectury"
 type = "required"
-versionRange = "[22.0.3,22.1)"
+versionRange = "[22.0.3,23)"
 ordering = "AFTER"
 side = "BOTH"
 
