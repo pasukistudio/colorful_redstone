@@ -8,10 +8,10 @@
         "Pasuki"
     ],
     "contact": {
-        "homepage": "https://fabricmc.net/",
-        "sources": "https://github.com/FabricMC/fabric-example-mod"
+        "homepage": "https://modrinth.com/mod/colorful-redstone",
+        "sources": "https://github.com/pasukistudio/colorful_redstone"
     },
-    "license": "CC0-1.0",
+    "license": "MIT",
     "icon": "assets/colorful_redstone/icon.png",
     "environment": "*",
     "entrypoints": {
