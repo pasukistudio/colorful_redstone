@@ -127,7 +127,7 @@ public abstract class RedStoneWireBlockMixin {
         }
     }
 
-    @Inject(method = "calculateTargetStrength(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)I", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "getBlockSignal(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)I", at = @At("HEAD"), cancellable = true)
     private void colorful_redstone$onlyAcceptSameColorInputs(Level level, BlockPos pos, CallbackInfoReturnable<Integer> cir) {
         if (!((Object) this instanceof ColoredRedstoneWireBlock currentColoredWire)) {
             return;
@@ -178,44 +178,6 @@ public abstract class RedStoneWireBlockMixin {
             this.shouldSignal = previousShouldSignal;
         }
 
-        int maxWirePower = 0;
-        BlockPos above = pos.above();
-        boolean aboveBlocksUpPath = colorful_redstone$canClimb(level.getBlockState(above), level, above);
-
-        for (Direction direction : Direction.Plane.HORIZONTAL) {
-            BlockPos sidePos = pos.relative(direction);
-            BlockState sideState = level.getBlockState(sidePos);
-
-            if (sideState.getBlock() instanceof RedStoneWireBlock) {
-                if (!(sideState.getBlock() instanceof ColoredRedstoneWireBlock sideWire)
-                        || sideWire.getColor() == currentColoredWire.getColor()) {
-                    maxWirePower = Math.max(maxWirePower, sideState.getValue(RedStoneWireBlock.POWER));
-                }
-            }
-
-            boolean sideCanClimb = colorful_redstone$canClimb(sideState, level, sidePos);
-            if (sideCanClimb && !aboveBlocksUpPath) {
-                BlockPos upPos = sidePos.above();
-                BlockState upState = level.getBlockState(upPos);
-                if (upState.getBlock() instanceof RedStoneWireBlock) {
-                    if (!(upState.getBlock() instanceof ColoredRedstoneWireBlock upWire)
-                            || upWire.getColor() == currentColoredWire.getColor()) {
-                        maxWirePower = Math.max(maxWirePower, upState.getValue(RedStoneWireBlock.POWER));
-                    }
-                }
-            } else if (!sideCanClimb) {
-                BlockPos downPos = sidePos.below();
-                BlockState downState = level.getBlockState(downPos);
-                if (downState.getBlock() instanceof RedStoneWireBlock) {
-                    if (!(downState.getBlock() instanceof ColoredRedstoneWireBlock downWire)
-                            || downWire.getColor() == currentColoredWire.getColor()) {
-                        maxWirePower = Math.max(maxWirePower, downState.getValue(RedStoneWireBlock.POWER));
-                    }
-                }
-            }
-        }
-
-        int fromWires = Math.max(0, maxWirePower - 1);
-        cir.setReturnValue(Math.max(maxExternalSignal, fromWires));
+        cir.setReturnValue(maxExternalSignal);
     }
 }

@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "redstone",
   "ingredients": [
-    {
-      "item": "colorful_redstone:pinkstone_block"
-    }
+    "colorful_redstone:pinkstone_block"
   ],
   "result": {
     "count": 9,

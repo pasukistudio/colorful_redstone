@@ -10,6 +10,7 @@ import de.pasuki.colorful_redstone.block.ColoredRedstoneWallTorchBlock;
 import de.pasuki.colorful_redstone.block.ColoredRedstoneWireBlock;
 import de.pasuki.colorful_redstone.block.ColoredRepeaterBlock;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -19,6 +20,7 @@ import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 
 public final class ModBlocks {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ColorfulRedstone.MOD_ID, Registries.BLOCK);
@@ -36,26 +38,39 @@ public final class ModBlocks {
     static {
         for (DyeColor color : SUPPORTED_COLORS) {
             COLORED_REDSTONE_WIRES.put(color, BLOCKS.register(stoneDustId(color), () ->
-                    new ColoredRedstoneWireBlock(color, BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_WIRE))));
+                    new ColoredRedstoneWireBlock(color, copyOf(Blocks.REDSTONE_WIRE, stoneDustId(color)))));
 
             COLORED_REDSTONE_BLOCKS.put(color, BLOCKS.register(stoneBlockId(color), () ->
-                    new ColoredRedstoneBlock(color, BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_BLOCK))));
+                    new ColoredRedstoneBlock(color, copyOf(Blocks.REDSTONE_BLOCK, stoneBlockId(color)))));
 
             COLORED_REDSTONE_TORCHES.put(color, BLOCKS.register(stoneTorchId(color), () ->
-                    new ColoredRedstoneTorchBlock(color, BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_TORCH))));
+                    new ColoredRedstoneTorchBlock(color, copyOf(Blocks.REDSTONE_TORCH, stoneTorchId(color)))));
 
             COLORED_REDSTONE_WALL_TORCHES.put(color, BLOCKS.register(stoneWallTorchId(color), () ->
-                    new ColoredRedstoneWallTorchBlock(color, BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_WALL_TORCH))));
+                    new ColoredRedstoneWallTorchBlock(color, wallTorchProperties(color))));
 
             COLORED_REDSTONE_REPEATERS.put(color, BLOCKS.register(stoneRepeaterId(color), () ->
-                    new ColoredRepeaterBlock(color, BlockBehaviour.Properties.ofFullCopy(Blocks.REPEATER))));
+                    new ColoredRepeaterBlock(color, copyOf(Blocks.REPEATER, stoneRepeaterId(color)))));
 
             COLORED_REDSTONE_COMPARATORS.put(color, BLOCKS.register(stoneComparatorId(color), () ->
-                    new ColoredComparatorBlock(color, BlockBehaviour.Properties.ofFullCopy(Blocks.COMPARATOR))));
+                    new ColoredComparatorBlock(color, copyOf(Blocks.COMPARATOR, stoneComparatorId(color)))));
         }
     }
 
     private ModBlocks() {
+    }
+
+    private static BlockBehaviour.Properties copyOf(Block vanilla, String name) {
+        return BlockBehaviour.Properties.ofFullCopy(vanilla)
+                .setId(ResourceKey.create(Registries.BLOCK, ColorfulRedstone.id(name)));
+    }
+
+    // The vanilla wall torch pins its loot table and name to the standing torch, so both have to be replaced.
+    private static BlockBehaviour.Properties wallTorchProperties(DyeColor color) {
+        String name = stoneWallTorchId(color);
+        return copyOf(Blocks.REDSTONE_WALL_TORCH, name)
+                .overrideLootTable(Optional.of(ResourceKey.create(Registries.LOOT_TABLE, ColorfulRedstone.id("blocks/" + name))))
+                .overrideDescription("block." + ColorfulRedstone.MOD_ID + "." + stoneTorchId(color));
     }
 
     public static DyeColor[] supportedColors() {

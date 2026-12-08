@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "key": {
-    "R": {
-      "item": "minecraft:redstone"
-    },
-    "S": {
-      "item": "minecraft:stone"
-    },
-    "T": {
-      "item": "colorful_redstone:pinkstone_torch"
-    }
+    "R": "minecraft:redstone",
+    "S": "minecraft:stone",
+    "T": "colorful_redstone:pinkstone_torch"
   },
   "pattern": [
     "   ",

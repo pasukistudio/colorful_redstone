@@ -63,13 +63,9 @@ public class ColorfulRedstoneRecipeProvider implements DataProvider {
         recipe.add("pattern", pattern);
 
         JsonObject key = new JsonObject();
-        JsonObject redstone = new JsonObject();
-        redstone.addProperty("item", "minecraft:redstone");
-        key.add("R", redstone);
+        key.addProperty("R", "minecraft:redstone");
 
-        JsonObject dye = new JsonObject();
-        dye.addProperty("item", toDyeItemId(color));
-        key.add("X", dye);
+        key.addProperty("X", toDyeItemId(color));
         recipe.add("key", key);
 
         JsonObject result = new JsonObject();
@@ -88,9 +84,7 @@ public class ColorfulRedstoneRecipeProvider implements DataProvider {
         recipe.addProperty("category", "redstone");
 
         JsonArray ingredients = new JsonArray();
-        JsonObject coloredDust = new JsonObject();
-        coloredDust.addProperty("item", ColorfulRedstone.MOD_ID + ":" + dustId);
-        ingredients.add(coloredDust);
+        ingredients.add(ColorfulRedstone.MOD_ID + ":" + dustId);
         recipe.add("ingredients", ingredients);
 
         JsonObject result = new JsonObject();
@@ -115,9 +109,7 @@ public class ColorfulRedstoneRecipeProvider implements DataProvider {
         recipe.add("pattern", pattern);
 
         JsonObject key = new JsonObject();
-        JsonObject hash = new JsonObject();
-        hash.addProperty("item", ColorfulRedstone.MOD_ID + ":" + dustId);
-        key.add("#", hash);
+        key.addProperty("#", ColorfulRedstone.MOD_ID + ":" + dustId);
         recipe.add("key", key);
 
         JsonObject result = new JsonObject();
@@ -136,9 +128,7 @@ public class ColorfulRedstoneRecipeProvider implements DataProvider {
         recipe.addProperty("category", "redstone");
 
         JsonArray ingredients = new JsonArray();
-        JsonObject block = new JsonObject();
-        block.addProperty("item", ColorfulRedstone.MOD_ID + ":" + blockId);
-        ingredients.add(block);
+        ingredients.add(ColorfulRedstone.MOD_ID + ":" + blockId);
         recipe.add("ingredients", ingredients);
 
         JsonObject result = new JsonObject();
@@ -162,13 +152,9 @@ public class ColorfulRedstoneRecipeProvider implements DataProvider {
         recipe.add("pattern", pattern);
 
         JsonObject key = new JsonObject();
-        JsonObject r = new JsonObject();
-        r.addProperty("item", ColorfulRedstone.MOD_ID + ":" + dustId);
-        key.add("R", r);
+        key.addProperty("R", ColorfulRedstone.MOD_ID + ":" + dustId);
 
-        JsonObject hash = new JsonObject();
-        hash.addProperty("item", "minecraft:stick");
-        key.add("#", hash);
+        key.addProperty("#", "minecraft:stick");
         recipe.add("key", key);
 
         JsonObject result = new JsonObject();
@@ -193,17 +179,11 @@ public class ColorfulRedstoneRecipeProvider implements DataProvider {
         recipe.add("pattern", pattern);
 
         JsonObject key = new JsonObject();
-        JsonObject t = new JsonObject();
-        t.addProperty("item", ColorfulRedstone.MOD_ID + ":" + torchId);
-        key.add("T", t);
+        key.addProperty("T", ColorfulRedstone.MOD_ID + ":" + torchId);
 
-        JsonObject r = new JsonObject();
-        r.addProperty("item", "minecraft:redstone");
-        key.add("R", r);
+        key.addProperty("R", "minecraft:redstone");
 
-        JsonObject s = new JsonObject();
-        s.addProperty("item", "minecraft:stone");
-        key.add("S", s);
+        key.addProperty("S", "minecraft:stone");
 
         recipe.add("key", key);
 
@@ -229,17 +209,11 @@ public class ColorfulRedstoneRecipeProvider implements DataProvider {
         recipe.add("pattern", pattern);
 
         JsonObject key = new JsonObject();
-        JsonObject t = new JsonObject();
-        t.addProperty("item", ColorfulRedstone.MOD_ID + ":" + torchId);
-        key.add("T", t);
+        key.addProperty("T", ColorfulRedstone.MOD_ID + ":" + torchId);
 
-        JsonObject q = new JsonObject();
-        q.addProperty("item", "minecraft:quartz");
-        key.add("Q", q);
+        key.addProperty("Q", "minecraft:quartz");
 
-        JsonObject s = new JsonObject();
-        s.addProperty("item", "minecraft:stone");
-        key.add("S", s);
+        key.addProperty("S", "minecraft:stone");
 
         recipe.add("key", key);
 

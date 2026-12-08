@@ -3,7 +3,7 @@ package de.pasuki.colorful_redstone.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.BlockGetter;
@@ -12,7 +12,6 @@ import net.minecraft.world.level.block.RedStoneWireBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.RedstoneSide;
-import org.joml.Vector3f;
 
 public class ColoredRedstoneWireBlock extends RedStoneWireBlock {
     private static final float CENTER_PARTICLE_CHANCE = 0.1F;
@@ -28,10 +27,7 @@ public class ColoredRedstoneWireBlock extends RedStoneWireBlock {
         for (int power = 0; power <= 15; power++) {
             int rgb = computeRenderColor(color, power);
             renderColors[power] = rgb;
-            float red = ((rgb >> 16) & 255) / 255.0F;
-            float green = ((rgb >> 8) & 255) / 255.0F;
-            float blue = (rgb & 255) / 255.0F;
-            particles[power] = new DustParticleOptions(new Vector3f(red, green, blue), 1.0F);
+            particles[power] = new DustParticleOptions(rgb, 1.0F);
         }
     }
 
@@ -111,6 +107,6 @@ public class ColoredRedstoneWireBlock extends RedStoneWireBlock {
         green = Math.min(255, Math.max(0, green));
         blue = Math.min(255, Math.max(0, blue));
 
-        return FastColor.ARGB32.color(255, red, green, blue);
+        return ARGB.color(255, red, green, blue);
     }
 }

@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "key": {
-    "#": {
-      "item": "colorful_redstone:cyanstone_dust"
-    }
+    "#": "colorful_redstone:cyanstone_dust"
   },
   "pattern": [
     "###",

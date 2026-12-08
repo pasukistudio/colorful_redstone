@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "redstone",
   "ingredients": [
-    {
-      "item": "colorful_redstone:limestone_dust"
-    }
+    "colorful_redstone:limestone_dust"
   ],
   "result": {
     "count": 1,

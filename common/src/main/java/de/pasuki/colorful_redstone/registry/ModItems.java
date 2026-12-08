@@ -5,9 +5,10 @@ import dev.architectury.registry.registries.RegistrySupplier;
 import de.pasuki.colorful_redstone.ColorfulRedstone;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemNameBlockItem;
 import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.level.block.Block;
 
@@ -19,35 +20,40 @@ public final class ModItems {
     static {
         for (Map.Entry<DyeColor, RegistrySupplier<Block>> entry : ModBlocks.COLORED_REDSTONE_WIRES.entrySet()) {
             DyeColor color = entry.getKey();
-            RegistrySupplier<Block> block = entry.getValue();
-            ITEMS.register(ModBlocks.stoneDustId(color), () -> new ItemNameBlockItem(block.get(), new Item.Properties()));
+            registerNamedBlockItem(ModBlocks.stoneDustId(color), entry.getValue());
         }
 
         for (Map.Entry<DyeColor, RegistrySupplier<Block>> entry : ModBlocks.COLORED_REDSTONE_BLOCKS.entrySet()) {
             DyeColor color = entry.getKey();
-            RegistrySupplier<Block> block = entry.getValue();
-            ITEMS.register(ModBlocks.stoneBlockId(color), () -> new ItemNameBlockItem(block.get(), new Item.Properties()));
+            registerNamedBlockItem(ModBlocks.stoneBlockId(color), entry.getValue());
         }
 
         for (Map.Entry<DyeColor, RegistrySupplier<Block>> entry : ModBlocks.COLORED_REDSTONE_TORCHES.entrySet()) {
             DyeColor color = entry.getKey();
             RegistrySupplier<Block> standingTorch = entry.getValue();
             RegistrySupplier<Block> wallTorch = ModBlocks.COLORED_REDSTONE_WALL_TORCHES.get(color);
-            ITEMS.register(ModBlocks.stoneTorchId(color), () ->
-                    new StandingAndWallBlockItem(standingTorch.get(), wallTorch.get(), new Item.Properties(), Direction.DOWN));
+            String name = ModBlocks.stoneTorchId(color);
+            ITEMS.register(name, () -> new StandingAndWallBlockItem(standingTorch.get(), wallTorch.get(), Direction.DOWN,
+                    properties(name).useBlockDescriptionPrefix()));
         }
 
         for (Map.Entry<DyeColor, RegistrySupplier<Block>> entry : ModBlocks.COLORED_REDSTONE_REPEATERS.entrySet()) {
             DyeColor color = entry.getKey();
-            RegistrySupplier<Block> block = entry.getValue();
-            ITEMS.register(ModBlocks.stoneRepeaterId(color), () -> new ItemNameBlockItem(block.get(), new Item.Properties()));
+            registerNamedBlockItem(ModBlocks.stoneRepeaterId(color), entry.getValue());
         }
 
         for (Map.Entry<DyeColor, RegistrySupplier<Block>> entry : ModBlocks.COLORED_REDSTONE_COMPARATORS.entrySet()) {
             DyeColor color = entry.getKey();
-            RegistrySupplier<Block> block = entry.getValue();
-            ITEMS.register(ModBlocks.stoneComparatorId(color), () -> new ItemNameBlockItem(block.get(), new Item.Properties()));
+            registerNamedBlockItem(ModBlocks.stoneComparatorId(color), entry.getValue());
         }
+    }
+
+    private static void registerNamedBlockItem(String name, RegistrySupplier<Block> block) {
+        ITEMS.register(name, () -> new BlockItem(block.get(), properties(name).useItemDescriptionPrefix()));
+    }
+
+    private static Item.Properties properties(String name) {
+        return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, ColorfulRedstone.id(name)));
     }
 
     private ModItems() {

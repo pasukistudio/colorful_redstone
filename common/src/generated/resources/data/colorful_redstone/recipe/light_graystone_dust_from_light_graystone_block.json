@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "redstone",
   "ingredients": [
-    {
-      "item": "colorful_redstone:light_graystone_block"
-    }
+    "colorful_redstone:light_graystone_block"
   ],
   "result": {
     "count": 9,

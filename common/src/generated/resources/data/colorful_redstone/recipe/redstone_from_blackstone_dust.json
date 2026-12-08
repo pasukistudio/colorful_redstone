@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "redstone",
   "ingredients": [
-    {
-      "item": "colorful_redstone:blackstone_dust"
-    }
+    "colorful_redstone:blackstone_dust"
   ],
   "result": {
     "count": 1,

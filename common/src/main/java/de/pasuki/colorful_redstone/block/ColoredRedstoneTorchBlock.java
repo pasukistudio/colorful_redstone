@@ -10,7 +10,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.RedstoneTorchBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import org.joml.Vector3f;
 
 public class ColoredRedstoneTorchBlock extends RedstoneTorchBlock {
     private static final float PARTICLE_CHANCE = 0.2F;
@@ -59,10 +58,6 @@ public class ColoredRedstoneTorchBlock extends RedstoneTorchBlock {
     }
 
     private static DustParticleOptions createParticle(DyeColor color) {
-        int rgb = color.getTextColor();
-        float red = ((rgb >> 16) & 255) / 255.0F;
-        float green = ((rgb >> 8) & 255) / 255.0F;
-        float blue = (rgb & 255) / 255.0F;
-        return new DustParticleOptions(new Vector3f(red, green, blue), 1.0F);
+        return new DustParticleOptions(color.getTextColor(), 1.0F);
     }
 }

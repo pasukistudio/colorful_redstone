@@ -3,6 +3,7 @@ package de.pasuki.colorful_redstone.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
@@ -11,7 +12,6 @@ import net.minecraft.world.level.block.RedStoneWireBlock;
 import net.minecraft.world.level.block.RepeaterBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import org.joml.Vector3f;
 
 public class ColoredRepeaterBlock extends RepeaterBlock {
     private static final float PARTICLE_CHANCE = 0.2F;
@@ -80,10 +80,11 @@ public class ColoredRepeaterBlock extends RepeaterBlock {
 
     private static DustParticleOptions createParticle(DyeColor color) {
         int rgb = color.getTextColor();
-        float red = Math.max(0.2F, ((rgb >> 16) & 255) / 255.0F);
-        float green = Math.max(0.2F, ((rgb >> 8) & 255) / 255.0F);
-        float blue = Math.max(0.2F, (rgb & 255) / 255.0F);
-        return new DustParticleOptions(new Vector3f(red, green, blue), 1.0F);
+        // 51 = 0.2 * 255, keeps dark colors visible.
+        int red = Math.max(51, (rgb >> 16) & 255);
+        int green = Math.max(51, (rgb >> 8) & 255);
+        int blue = Math.max(51, rgb & 255);
+        return new DustParticleOptions(ARGB.color(255, red, green, blue), 1.0F);
     }
 
     private static void spawnRelative(Level level, BlockPos pos, Direction facing, RandomSource random,

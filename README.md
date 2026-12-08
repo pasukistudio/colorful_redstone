@@ -1,11 +1,11 @@
 # Colorful Redstone
 
-**Color channels for redstone logic on Minecraft 1.21.1.**
+**Color channels for redstone logic on Minecraft 1.21.2.**
 
 Colorful Redstone adds full colored variants of redstone components so you can route multiple signal networks side by side without cross-interference.
 
 ## Supported Versions
-- Minecraft: **1.21.1**
+- Minecraft: **1.21.2**
 - Loaders: **Fabric** and **NeoForge**
 
 ## What This Mod Adds
@@ -64,15 +64,11 @@ Vanilla repeater layout with colored torches as the torch ingredient.
 ### Colored Comparator
 Vanilla comparator layout with colored torches as the torch ingredient.
 
-## JEI
-JEI integration is included for recipe lookup and fast browsing in-game.
-
 ## Installation
-1. Install Minecraft 1.21.1
+1. Install Minecraft 1.21.2
 2. Install Fabric Loader or NeoForge
 3. Install Architectury API
 4. Place `Colorful Redstone` in your `mods` folder
-5. (Recommended) Install JEI
 
 ## Modpack Policy
 You may include Colorful Redstone in modpacks.

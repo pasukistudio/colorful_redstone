@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "key": {
-    "R": {
-      "item": "minecraft:redstone"
-    },
-    "X": {
-      "item": "minecraft:orange_dye"
-    }
+    "R": "minecraft:redstone",
+    "X": "minecraft:orange_dye"
   },
   "pattern": [
     "RRR",
