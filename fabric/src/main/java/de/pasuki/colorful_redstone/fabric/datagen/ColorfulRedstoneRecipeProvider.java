@@ -16,9 +16,11 @@ import java.util.concurrent.CompletableFuture;
 
 public class ColorfulRedstoneRecipeProvider implements DataProvider {
     private final PackOutput.PathProvider recipes;
+    private final PackOutput.PathProvider unlocks;
 
     public ColorfulRedstoneRecipeProvider(FabricDataOutput output) {
         this.recipes = output.createPathProvider(PackOutput.Target.DATA_PACK, "recipe");
+        this.unlocks = output.createPathProvider(PackOutput.Target.DATA_PACK, "advancement/recipes/redstone");
     }
 
     @Override
@@ -39,6 +41,15 @@ public class ColorfulRedstoneRecipeProvider implements DataProvider {
             futures.add(writeTorchFromDustRecipe(writer, dustId, torchId));
             futures.add(writeColoredRepeaterRecipe(writer, torchId, repeaterId));
             futures.add(writeColoredComparatorRecipe(writer, torchId, comparatorId));
+
+            String mod = ColorfulRedstone.MOD_ID + ":";
+            futures.add(writeUnlock(writer, dustId + "_from_redstone_and_" + color.getName() + "_dye", "minecraft:redstone"));
+            futures.add(writeUnlock(writer, "redstone_from_" + dustId, mod + dustId));
+            futures.add(writeUnlock(writer, blockId + "_from_" + dustId, mod + dustId));
+            futures.add(writeUnlock(writer, dustId + "_from_" + blockId, mod + blockId));
+            futures.add(writeUnlock(writer, torchId + "_from_" + dustId, mod + dustId));
+            futures.add(writeUnlock(writer, repeaterId + "_from_vanilla_shaped", mod + torchId));
+            futures.add(writeUnlock(writer, comparatorId + "_from_vanilla_shaped", mod + torchId));
         }
 
         return CompletableFuture.allOf(futures.toArray(new CompletableFuture[0]));
@@ -223,6 +234,50 @@ public class ColorfulRedstoneRecipeProvider implements DataProvider {
         recipe.add("result", result);
 
         return DataProvider.saveStable(writer, recipe, recipes.json(ColorfulRedstone.id(recipeName)));
+    }
+
+    /** Shows the recipe in the recipe book once the player holds its key ingredient. */
+    private CompletableFuture<?> writeUnlock(CachedOutput writer, String recipeName, String ingredient) {
+        String recipeId = ColorfulRedstone.MOD_ID + ":" + recipeName;
+
+        JsonObject items = new JsonObject();
+        items.addProperty("items", ingredient);
+        JsonArray itemList = new JsonArray();
+        itemList.add(items);
+        JsonObject inventoryConditions = new JsonObject();
+        inventoryConditions.add("items", itemList);
+        JsonObject hasIngredient = new JsonObject();
+        hasIngredient.addProperty("trigger", "minecraft:inventory_changed");
+        hasIngredient.add("conditions", inventoryConditions);
+
+        JsonObject recipeConditions = new JsonObject();
+        recipeConditions.addProperty("recipe", recipeId);
+        JsonObject hasRecipe = new JsonObject();
+        hasRecipe.addProperty("trigger", "minecraft:recipe_unlocked");
+        hasRecipe.add("conditions", recipeConditions);
+
+        JsonObject criteria = new JsonObject();
+        criteria.add("has_ingredient", hasIngredient);
+        criteria.add("has_the_recipe", hasRecipe);
+
+        JsonArray anyOf = new JsonArray();
+        anyOf.add("has_the_recipe");
+        anyOf.add("has_ingredient");
+        JsonArray requirements = new JsonArray();
+        requirements.add(anyOf);
+
+        JsonArray recipeList = new JsonArray();
+        recipeList.add(recipeId);
+        JsonObject rewards = new JsonObject();
+        rewards.add("recipes", recipeList);
+
+        JsonObject advancement = new JsonObject();
+        advancement.addProperty("parent", "minecraft:recipes/root");
+        advancement.add("criteria", criteria);
+        advancement.add("requirements", requirements);
+        advancement.add("rewards", rewards);
+
+        return DataProvider.saveStable(writer, advancement, unlocks.json(ColorfulRedstone.id(recipeName)));
     }
 
     private static String toDyeItemId(DyeColor color) {
