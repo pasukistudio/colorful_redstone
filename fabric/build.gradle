@@ -27,9 +27,6 @@ dependencies {
     minecraft "com.mojang:minecraft:${rootProject.architectury.minecraft}"
     implementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
     implementation "net.fabricmc.fabric-api:fabric-api:$rootProject.fabric_api_version"
-    implementation("dev.architectury:architectury-fabric:$rootProject.architectury_api_version") {
-        transitive = false
-    }
 
     common(project(path: ':common')) { transitive = false }
     shadowBundle(project(path: ':common', configuration: 'transformProductionFabric')) { transitive = false }

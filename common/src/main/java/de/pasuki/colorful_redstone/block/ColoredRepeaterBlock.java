@@ -64,7 +64,7 @@ public class ColoredRepeaterBlock extends RepeaterBlock {
     }
 
     private static DustParticleOptions createParticle(DyeColor color) {
-        int rgb = color.getTextColor();
+        int rgb = WireColors.of(color);
         // 51 = 0.2 * 255, keeps dark colors visible.
         int red = Math.max(51, (rgb >> 16) & 255);
         int green = Math.max(51, (rgb >> 8) & 255);

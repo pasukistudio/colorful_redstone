@@ -17,7 +17,7 @@ public final class ModBlockEntityCompat {
         BlockEntityTypeAccessor accessor = (BlockEntityTypeAccessor) (Object) BlockEntityTypes.COMPARATOR;
         Set<Block> validBlocks = new HashSet<>(accessor.colorfulRedstone$getValidBlocks());
 
-        for (Map.Entry<DyeColor, dev.architectury.registry.registries.RegistrySupplier<Block>> entry : ModBlocks.COLORED_REDSTONE_COMPARATORS.entrySet()) {
+        for (Map.Entry<DyeColor, ModRegistry.Entry<Block>> entry : ModBlocks.COLORED_REDSTONE_COMPARATORS.entrySet()) {
             validBlocks.add(entry.getValue().get());
         }
 

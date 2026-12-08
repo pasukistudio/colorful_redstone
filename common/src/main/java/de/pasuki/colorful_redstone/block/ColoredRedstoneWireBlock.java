@@ -98,7 +98,7 @@ public class ColoredRedstoneWireBlock extends RedstoneWireBlock {
         float strength = Math.max(0.0F, power / 15.0F);
         float brightness = 0.45F + (0.55F * strength);
 
-        int rgb = color.getTextColor();
+        int rgb = WireColors.of(color);
         int red = (int) (((rgb >> 16) & 255) * brightness);
         int green = (int) (((rgb >> 8) & 255) * brightness);
         int blue = (int) ((rgb & 255) * brightness);

@@ -61,6 +61,6 @@ public class ColoredRedstoneWallTorchBlock extends RedstoneWallTorchBlock {
     }
 
     private static DustParticleOptions createParticle(DyeColor color) {
-        return new DustParticleOptions(color.getTextColor(), 1.0F);
+        return new DustParticleOptions(WireColors.of(color), 1.0F);
     }
 }

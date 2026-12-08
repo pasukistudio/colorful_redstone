@@ -1,7 +1,5 @@
 package de.pasuki.colorful_redstone.registry;
 
-import dev.architectury.registry.registries.DeferredRegister;
-import dev.architectury.registry.registries.RegistrySupplier;
 import de.pasuki.colorful_redstone.ColorfulRedstone;
 import de.pasuki.colorful_redstone.block.ColoredComparatorBlock;
 import de.pasuki.colorful_redstone.block.ColoredRedstoneBlock;
@@ -23,13 +21,13 @@ import java.util.Map;
 import java.util.Optional;
 
 public final class ModBlocks {
-    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ColorfulRedstone.MOD_ID, Registries.BLOCK);
-    public static final Map<DyeColor, RegistrySupplier<Block>> COLORED_REDSTONE_WIRES = new EnumMap<>(DyeColor.class);
-    public static final Map<DyeColor, RegistrySupplier<Block>> COLORED_REDSTONE_BLOCKS = new EnumMap<>(DyeColor.class);
-    public static final Map<DyeColor, RegistrySupplier<Block>> COLORED_REDSTONE_TORCHES = new EnumMap<>(DyeColor.class);
-    public static final Map<DyeColor, RegistrySupplier<Block>> COLORED_REDSTONE_WALL_TORCHES = new EnumMap<>(DyeColor.class);
-    public static final Map<DyeColor, RegistrySupplier<Block>> COLORED_REDSTONE_REPEATERS = new EnumMap<>(DyeColor.class);
-    public static final Map<DyeColor, RegistrySupplier<Block>> COLORED_REDSTONE_COMPARATORS = new EnumMap<>(DyeColor.class);
+    public static final ModRegistry<Block> BLOCKS = new ModRegistry<>();
+    public static final Map<DyeColor, ModRegistry.Entry<Block>> COLORED_REDSTONE_WIRES = new EnumMap<>(DyeColor.class);
+    public static final Map<DyeColor, ModRegistry.Entry<Block>> COLORED_REDSTONE_BLOCKS = new EnumMap<>(DyeColor.class);
+    public static final Map<DyeColor, ModRegistry.Entry<Block>> COLORED_REDSTONE_TORCHES = new EnumMap<>(DyeColor.class);
+    public static final Map<DyeColor, ModRegistry.Entry<Block>> COLORED_REDSTONE_WALL_TORCHES = new EnumMap<>(DyeColor.class);
+    public static final Map<DyeColor, ModRegistry.Entry<Block>> COLORED_REDSTONE_REPEATERS = new EnumMap<>(DyeColor.class);
+    public static final Map<DyeColor, ModRegistry.Entry<Block>> COLORED_REDSTONE_COMPARATORS = new EnumMap<>(DyeColor.class);
 
     private static final DyeColor[] SUPPORTED_COLORS = Arrays.stream(DyeColor.values())
             .filter(color -> color != DyeColor.RED)
@@ -99,9 +97,5 @@ public final class ModBlocks {
 
     public static String stoneComparatorId(DyeColor color) {
         return color.getName().toLowerCase(Locale.ROOT) + "stone_comparator";
-    }
-
-    public static void register() {
-        BLOCKS.register();
     }
 }

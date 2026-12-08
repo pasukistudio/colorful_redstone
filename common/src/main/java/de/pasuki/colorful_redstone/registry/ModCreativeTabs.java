@@ -1,15 +1,18 @@
 package de.pasuki.colorful_redstone.registry;
 
-import dev.architectury.registry.CreativeTabRegistry;
-import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.ItemLike;
+
+import java.util.function.Consumer;
 
 public final class ModCreativeTabs {
     private ModCreativeTabs() {
     }
 
-    public static void register() {
-        for (var item : ModItems.ITEMS) {
-            CreativeTabRegistry.append(CreativeModeTabs.REDSTONE_BLOCKS, item.get());
+    /** Adds all items of the mod to a creative tab, in the order they are declared. */
+    public static void addTo(Consumer<ItemLike> output) {
+        for (ModRegistry.Entry<Item> item : ModItems.ITEMS) {
+            output.accept(item.get());
         }
     }
 }
