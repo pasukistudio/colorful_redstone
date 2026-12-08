@@ -35,6 +35,11 @@ public class ColoredRedstoneWireBlock extends RedStoneWireBlock {
         }
     }
 
+    // Overrides NeoForge's IBlockExtension method, so dust connects the same way on both loaders.
+    public boolean canConnectRedstone(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        return true;
+    }
+
     public DyeColor getColor() {
         return color;
     }

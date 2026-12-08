@@ -10,20 +10,20 @@ public final class ModLanguageEntries {
     private static final Map<DyeColor, String> DE_COLOR_NAMES = new EnumMap<>(DyeColor.class);
 
     static {
-        DE_COLOR_NAMES.put(DyeColor.WHITE, "Weiss");
+        DE_COLOR_NAMES.put(DyeColor.WHITE, "Weiß");
         DE_COLOR_NAMES.put(DyeColor.ORANGE, "Orange");
         DE_COLOR_NAMES.put(DyeColor.MAGENTA, "Magenta");
         DE_COLOR_NAMES.put(DyeColor.LIGHT_BLUE, "Hellblau");
         DE_COLOR_NAMES.put(DyeColor.YELLOW, "Gelb");
-        DE_COLOR_NAMES.put(DyeColor.LIME, "Hellgruen");
+        DE_COLOR_NAMES.put(DyeColor.LIME, "Hellgrün");
         DE_COLOR_NAMES.put(DyeColor.PINK, "Rosa");
         DE_COLOR_NAMES.put(DyeColor.GRAY, "Grau");
         DE_COLOR_NAMES.put(DyeColor.LIGHT_GRAY, "Hellgrau");
-        DE_COLOR_NAMES.put(DyeColor.CYAN, "Tuerkis");
+        DE_COLOR_NAMES.put(DyeColor.CYAN, "Türkis");
         DE_COLOR_NAMES.put(DyeColor.PURPLE, "Lila");
         DE_COLOR_NAMES.put(DyeColor.BLUE, "Blau");
         DE_COLOR_NAMES.put(DyeColor.BROWN, "Braun");
-        DE_COLOR_NAMES.put(DyeColor.GREEN, "Gruen");
+        DE_COLOR_NAMES.put(DyeColor.GREEN, "Grün");
         DE_COLOR_NAMES.put(DyeColor.RED, "Rot");
         DE_COLOR_NAMES.put(DyeColor.BLACK, "Schwarz");
     }
@@ -60,7 +60,7 @@ public final class ModLanguageEntries {
     }
 
     public static String germanRepeaterName(DyeColor color) {
-        return DE_COLOR_NAMES.getOrDefault(color, titleCase(color.getName())) + "stein-Verstaerker";
+        return DE_COLOR_NAMES.getOrDefault(color, titleCase(color.getName())) + "stein-Verstärker";
     }
 
     public static String englishComparatorName(DyeColor color) {
