@@ -1,16 +1,11 @@
-architectury {
-    common rootProject.enabled_platforms.split(',')
+dependencies {
+    minecraft "com.mojang:minecraft:${rootProject.architectury.minecraft}"
+    implementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+    implementation "dev.architectury:architectury:${rootProject.architectury_api_version}:dev"
 }
 
-dependencies {
-    // We depend on Fabric Loader here to use the Fabric @Environment annotations,
-    // which get remapped to the correct annotations on each platform.
-    // Do NOT use other classes from Fabric Loader.
-    modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
-
-    // Architectury API. This is optional, and you can comment it out if you don't need it.
-    modImplementation "dev.architectury:architectury:$rootProject.architectury_api_version"
-
+architectury {
+    common rootProject.enabled_platforms.split(',')
 }
 
 sourceSets {
@@ -19,4 +14,8 @@ sourceSets {
             srcDir "src/generated/resources"
         }
     }
+}
+
+java {
+    withSourcesJar()
 }

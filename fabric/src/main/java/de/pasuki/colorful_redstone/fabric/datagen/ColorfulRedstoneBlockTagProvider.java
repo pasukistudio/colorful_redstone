@@ -4,7 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import de.pasuki.colorful_redstone.ColorfulRedstone;
 import de.pasuki.colorful_redstone.registry.ModBlocks;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
@@ -14,7 +14,7 @@ import java.util.concurrent.CompletableFuture;
 public class ColorfulRedstoneBlockTagProvider implements DataProvider {
     private final PackOutput.PathProvider blockTags;
 
-    public ColorfulRedstoneBlockTagProvider(FabricDataOutput output) {
+    public ColorfulRedstoneBlockTagProvider(FabricPackOutput output) {
         this.blockTags = output.createPathProvider(PackOutput.Target.DATA_PACK, "tags/block");
     }
 

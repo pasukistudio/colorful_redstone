@@ -3,7 +3,7 @@ package de.pasuki.colorful_redstone.fabric.datagen;
 import com.google.gson.JsonObject;
 import de.pasuki.colorful_redstone.datagen.ModLanguageEntries;
 import de.pasuki.colorful_redstone.registry.ModBlocks;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
@@ -15,7 +15,7 @@ import java.util.concurrent.CompletableFuture;
 public class ColorfulRedstoneLanguageProvider implements DataProvider {
     private final PackOutput.PathProvider languageFiles;
 
-    public ColorfulRedstoneLanguageProvider(FabricDataOutput output) {
+    public ColorfulRedstoneLanguageProvider(FabricPackOutput output) {
         this.languageFiles = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "lang");
     }
 

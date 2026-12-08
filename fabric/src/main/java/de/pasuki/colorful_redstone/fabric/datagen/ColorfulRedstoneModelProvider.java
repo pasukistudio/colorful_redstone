@@ -5,7 +5,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import de.pasuki.colorful_redstone.ColorfulRedstone;
 import de.pasuki.colorful_redstone.registry.ModBlocks;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
@@ -28,7 +28,7 @@ public class ColorfulRedstoneModelProvider implements DataProvider {
     private final PackOutput.PathProvider itemModels;
     private final PackOutput.PathProvider itemDefinitions;
 
-    public ColorfulRedstoneModelProvider(FabricDataOutput output) {
+    public ColorfulRedstoneModelProvider(FabricPackOutput output) {
         this.blockstates = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "blockstates");
         this.blockModels = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "models/block");
         this.itemModels = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "models/item");
