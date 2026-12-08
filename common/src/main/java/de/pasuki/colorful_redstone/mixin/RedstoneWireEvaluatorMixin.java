@@ -1,8 +1,7 @@
 package de.pasuki.colorful_redstone.mixin;
 
-import de.pasuki.colorful_redstone.block.ColoredRedstoneWireBlock;
+import de.pasuki.colorful_redstone.block.WireSignals;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.RedStoneWireBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -26,41 +25,8 @@ public abstract class RedstoneWireEvaluatorMixin {
 
     @Inject(method = "getIncomingWireSignal(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)I", at = @At("HEAD"), cancellable = true)
     private void colorful_redstone$onlyDecayFromCompatibleWires(Level level, BlockPos pos, CallbackInfoReturnable<Integer> cir) {
-        if (!(wireBlock instanceof ColoredRedstoneWireBlock)) {
-            return;
+        if (WireSignals.handles(wireBlock)) {
+            cir.setReturnValue(WireSignals.incomingSignal(level, pos, wireBlock, this::getWireSignal));
         }
-
-        int maxWirePower = 0;
-        BlockPos above = pos.above();
-        boolean aboveBlocksUpPath = level.getBlockState(above).isFaceSturdy(level, above, Direction.UP);
-
-        for (Direction direction : Direction.Plane.HORIZONTAL) {
-            BlockPos sidePos = pos.relative(direction);
-            BlockState sideState = level.getBlockState(sidePos);
-            maxWirePower = Math.max(maxWirePower, colorful_redstone$compatiblePower(sidePos, sideState));
-
-            boolean sideCanClimb = sideState.isFaceSturdy(level, sidePos, Direction.UP);
-            if (sideCanClimb && !aboveBlocksUpPath) {
-                BlockPos upPos = sidePos.above();
-                maxWirePower = Math.max(maxWirePower, colorful_redstone$compatiblePower(upPos, level.getBlockState(upPos)));
-            } else if (!sideCanClimb) {
-                BlockPos downPos = sidePos.below();
-                maxWirePower = Math.max(maxWirePower, colorful_redstone$compatiblePower(downPos, level.getBlockState(downPos)));
-            }
-        }
-
-        cir.setReturnValue(Math.max(0, maxWirePower - 1));
-    }
-
-    /** Power of a wire with the same color or of vanilla redstone wire, 0 for everything else. */
-    private int colorful_redstone$compatiblePower(BlockPos pos, BlockState state) {
-        if (state.is(wireBlock)) {
-            // Goes through the evaluator so the experimental one can report not yet applied values.
-            return getWireSignal(pos, state);
-        }
-        if (state.getBlock() instanceof RedStoneWireBlock && !(state.getBlock() instanceof ColoredRedstoneWireBlock)) {
-            return state.getValue(RedStoneWireBlock.POWER);
-        }
-        return 0;
     }
 }
