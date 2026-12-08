@@ -7,7 +7,7 @@ import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
 
 import java.util.concurrent.CompletableFuture;
@@ -50,7 +50,7 @@ public class ColorfulRedstoneLanguageProvider implements DataProvider {
             lang.addProperty("item.colorful_redstone." + comparatorId, comparatorName);
         }
 
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath("colorful_redstone", "en_us");
+        Identifier id = Identifier.fromNamespaceAndPath("colorful_redstone", "en_us");
         return DataProvider.saveStable(writer, lang, languageFiles.json(id));
     }
 

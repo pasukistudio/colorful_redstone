@@ -9,7 +9,7 @@ import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
 
 import java.io.IOException;
@@ -41,7 +41,7 @@ public class ColorfulRedstoneModelProvider implements DataProvider {
 
         for (DyeColor color : ModBlocks.supportedColors()) {
             String dustId = ModBlocks.stoneDustId(color);
-            ResourceLocation dustLocation = ColorfulRedstone.id(dustId);
+            Identifier dustLocation = ColorfulRedstone.id(dustId);
 
             futures.add(DataProvider.saveStable(writer, createWireBlockstate(dustId), blockstates.json(dustLocation)));
             futures.add(DataProvider.saveStable(writer, createDotModel(dustId), blockModels.json(ColorfulRedstone.id(dustId + "_dot"))));
@@ -53,15 +53,15 @@ public class ColorfulRedstoneModelProvider implements DataProvider {
             futures.add(DataProvider.saveStable(writer, createFlatItemModel(dustId), itemModels.json(dustLocation)));
 
             String blockId = ModBlocks.stoneBlockId(color);
-            ResourceLocation blockLocation = ColorfulRedstone.id(blockId);
+            Identifier blockLocation = ColorfulRedstone.id(blockId);
             futures.add(DataProvider.saveStable(writer, createSimpleBlockstate(blockId), blockstates.json(blockLocation)));
             futures.add(DataProvider.saveStable(writer, createCubeAllModel(blockId), blockModels.json(blockLocation)));
             futures.add(DataProvider.saveStable(writer, createBlockItemModel(blockId), itemModels.json(blockLocation)));
 
             String torchId = ModBlocks.stoneTorchId(color);
             String wallTorchId = ModBlocks.stoneWallTorchId(color);
-            ResourceLocation torchLoc = ColorfulRedstone.id(torchId);
-            ResourceLocation wallTorchLoc = ColorfulRedstone.id(wallTorchId);
+            Identifier torchLoc = ColorfulRedstone.id(torchId);
+            Identifier wallTorchLoc = ColorfulRedstone.id(wallTorchId);
 
             futures.add(DataProvider.saveStable(writer, createTorchBlockstate(torchId), blockstates.json(torchLoc)));
             futures.add(DataProvider.saveStable(writer, createWallTorchBlockstate(wallTorchId), blockstates.json(wallTorchLoc)));
@@ -73,7 +73,7 @@ public class ColorfulRedstoneModelProvider implements DataProvider {
             futures.add(DataProvider.saveStable(writer, createTorchItemModel(torchId), itemModels.json(torchLoc)));
 
             String repeaterId = ModBlocks.stoneRepeaterId(color);
-            ResourceLocation repeaterLoc = ColorfulRedstone.id(repeaterId);
+            Identifier repeaterLoc = ColorfulRedstone.id(repeaterId);
             futures.add(DataProvider.saveStable(writer, createRepeaterBlockstate(repeaterId), blockstates.json(repeaterLoc)));
             for (int delay = 1; delay <= 4; delay++) {
                 for (boolean locked : new boolean[]{false, true}) {
@@ -90,7 +90,7 @@ public class ColorfulRedstoneModelProvider implements DataProvider {
             futures.add(DataProvider.saveStable(writer, createRepeaterItemModel(color), itemModels.json(repeaterLoc)));
 
             String comparatorId = ModBlocks.stoneComparatorId(color);
-            ResourceLocation comparatorLoc = ColorfulRedstone.id(comparatorId);
+            Identifier comparatorLoc = ColorfulRedstone.id(comparatorId);
             futures.add(DataProvider.saveStable(writer, createComparatorBlockstate(comparatorId), blockstates.json(comparatorLoc)));
             futures.add(DataProvider.saveStable(writer, createComparatorModel(color, comparatorId, false, false), blockModels.json(comparatorLoc)));
             futures.add(DataProvider.saveStable(writer, createComparatorModel(color, comparatorId, true, false), blockModels.json(ColorfulRedstone.id(comparatorId + "_on"))));

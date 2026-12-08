@@ -8,7 +8,7 @@ import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
 
 import java.util.ArrayList;
@@ -51,8 +51,8 @@ public class ColorfulRedstoneLootTableProvider implements DataProvider {
     }
 
     private CompletableFuture<?> writeSingleDropLootTable(CachedOutput writer, String blockId, String dropItemId) {
-        ResourceLocation blockLoc = ColorfulRedstone.id(blockId);
-        ResourceLocation dropLoc = ColorfulRedstone.id(dropItemId);
+        Identifier blockLoc = ColorfulRedstone.id(blockId);
+        Identifier dropLoc = ColorfulRedstone.id(dropItemId);
 
         JsonObject root = new JsonObject();
         root.addProperty("type", "minecraft:block");

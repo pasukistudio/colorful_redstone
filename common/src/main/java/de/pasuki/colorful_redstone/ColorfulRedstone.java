@@ -5,7 +5,7 @@ import de.pasuki.colorful_redstone.registry.ModBlocks;
 import de.pasuki.colorful_redstone.registry.ModCreativeTabs;
 import de.pasuki.colorful_redstone.registry.ModItems;
 import dev.architectury.event.events.common.LifecycleEvent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public final class ColorfulRedstone {
     public static final String MOD_ID = "colorful_redstone";
@@ -13,8 +13,8 @@ public final class ColorfulRedstone {
     private ColorfulRedstone() {
     }
 
-    public static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MOD_ID, path);
     }
 
     public static void init() {
