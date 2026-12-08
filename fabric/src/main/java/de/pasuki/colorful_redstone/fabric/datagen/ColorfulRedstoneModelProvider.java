@@ -26,11 +26,13 @@ public class ColorfulRedstoneModelProvider implements DataProvider {
     private final PackOutput.PathProvider blockstates;
     private final PackOutput.PathProvider blockModels;
     private final PackOutput.PathProvider itemModels;
+    private final PackOutput.PathProvider itemDefinitions;
 
     public ColorfulRedstoneModelProvider(FabricDataOutput output) {
         this.blockstates = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "blockstates");
         this.blockModels = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "models/block");
         this.itemModels = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "models/item");
+        this.itemDefinitions = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "items");
     }
 
     @Override
@@ -95,6 +97,10 @@ public class ColorfulRedstoneModelProvider implements DataProvider {
             futures.add(DataProvider.saveStable(writer, createComparatorModel(color, comparatorId, false, true), blockModels.json(ColorfulRedstone.id(comparatorId + "_subtract"))));
             futures.add(DataProvider.saveStable(writer, createComparatorModel(color, comparatorId, true, true), blockModels.json(ColorfulRedstone.id(comparatorId + "_on_subtract"))));
             futures.add(DataProvider.saveStable(writer, createComparatorItemModel(color), itemModels.json(comparatorLoc)));
+
+            for (String itemId : List.of(dustId, blockId, torchId, repeaterId, comparatorId)) {
+                futures.add(DataProvider.saveStable(writer, createItemDefinition(itemId), itemDefinitions.json(ColorfulRedstone.id(itemId))));
+            }
         }
 
         return CompletableFuture.allOf(futures.toArray(new CompletableFuture[0]));
@@ -103,6 +109,16 @@ public class ColorfulRedstoneModelProvider implements DataProvider {
     @Override
     public String getName() {
         return "Colorful Redstone Models";
+    }
+
+    /** Item model definition (required since 1.21.4) pointing at the item model of the same name. */
+    private static JsonObject createItemDefinition(String id) {
+        JsonObject model = new JsonObject();
+        model.addProperty("type", "minecraft:model");
+        model.addProperty("model", ColorfulRedstone.MOD_ID + ":item/" + id);
+        JsonObject root = new JsonObject();
+        root.add("model", model);
+        return root;
     }
 
     private static JsonObject createSimpleBlockstate(String id) {
