@@ -26,9 +26,7 @@ configurations {
 dependencies {
     minecraft "com.mojang:minecraft:${rootProject.architectury.minecraft}"
     neoForge "net.neoforged:neoforge:$rootProject.neoforge_version"
-    // Architectury 20.0.4 references BreakBlockEvent, which this NeoForge version does not provide.
-    // This local LGPL-compatible patch uses BlockEvent.BreakEvent instead (same jar as Colorful Redstone Lamps).
-    implementation files('libs/architectury-neoforge-20.0.4-26.1fix.jar')
+    implementation "dev.architectury:architectury-neoforge:$rootProject.architectury_api_version"
 
     common(project(path: ':common')) { transitive = false }
     shadowBundle(project(path: ':common', configuration: 'transformProductionNeoForge')) { transitive = false }
@@ -50,14 +48,6 @@ shadowJar {
     dependsOn jar
     mainSpec.sourcePaths.clear()
     from zipTree(jar.archiveFile)
-    // NeoForge finds embedded dependencies through META-INF/jarjar/metadata.json, so users only install this jar.
-    // The metadata lives outside src/main/resources so the dev run does not look for the nested jar.
-    from('libs/architectury-neoforge-20.0.4-26.1fix.jar') {
-        into 'META-INF/jarjar'
-    }
-    from('jarjar') {
-        into 'META-INF/jarjar'
-    }
     configurations = [project.configurations.shadowBundle]
     archiveClassifier = "mc${rootProject.minecraft_version}-neoforge"
 }
