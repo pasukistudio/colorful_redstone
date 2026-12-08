@@ -3,7 +3,7 @@ package de.pasuki.colorful_redstone.registry;
 import de.pasuki.colorful_redstone.mixin.BlockEntityTypeAccessor;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
 
 import java.util.HashSet;
 import java.util.Map;
@@ -14,7 +14,7 @@ public final class ModBlockEntityCompat {
     }
 
     public static void register() {
-        BlockEntityTypeAccessor accessor = (BlockEntityTypeAccessor) (Object) BlockEntityType.COMPARATOR;
+        BlockEntityTypeAccessor accessor = (BlockEntityTypeAccessor) (Object) BlockEntityTypes.COMPARATOR;
         Set<Block> validBlocks = new HashSet<>(accessor.colorfulRedstone$getValidBlocks());
 
         for (Map.Entry<DyeColor, dev.architectury.registry.registries.RegistrySupplier<Block>> entry : ModBlocks.COLORED_REDSTONE_COMPARATORS.entrySet()) {
