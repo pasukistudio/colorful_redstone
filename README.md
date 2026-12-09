@@ -1,6 +1,6 @@
 # Colorful Redstone
 
-**Color channels for redstone logic on Minecraft 1.21.5.**
+**Color channels for redstone logic on Minecraft 1.21.9.**
 
 Colorful Redstone adds full colored variants of redstone components so you can route multiple signal networks side by side without cross-interference.
 
