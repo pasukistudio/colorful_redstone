@@ -1,82 +1,65 @@
 # Colorful Redstone
 
-**Color channels for redstone logic on Minecraft 26.4.**
+**15 colored redstone systems for Minecraft, on Fabric and NeoForge.**
 
-Colorful Redstone adds full colored variants of redstone components so you can route multiple signal networks side by side without cross-interference.
+Colorful Redstone adds colored variants of redstone dust, torches, repeaters, comparators and blocks. Each color is its own signal channel, so you can run many circuits right next to each other without cross-talk.
+
+Download: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/colorful-redstone)
 
 ## Supported Versions
-- Minecraft: **26.4**
-- Loaders: **Fabric** and **NeoForge**
 
-## What This Mod Adds
+The `main` branch always holds the newest version. Every Minecraft version has its own branch with the code that matches it.
+
+| Minecraft | Branch | Java | Needs |
+|---|---|---|---|
+| 26.4 | `26.x/26.4` | 25 | Fabric API on Fabric |
+| 26.1, 26.1.1, 26.1.2, 26.2, 26.3 | `26.x/<version>` | 25 | Architectury API, plus Fabric API on Fabric |
+| 1.21.1 to 1.21.11 | `1.21.x/<version>` | 21 | Architectury API, plus Fabric API on Fabric |
+
+Loaders: **Fabric** and **NeoForge**. On NeoForge 26.1 and 26.1.1 the jar already contains Architectury API.
+
+## What It Adds
+For every dye color except red (15 colors, 75 items):
 - Colored Dust
-- Colored Block of Redstone
+- Block of Colored Redstone
 - Colored Torch
 - Colored Repeater
 - Colored Comparator
 
-Vanilla redstone (red) stays vanilla.  
-Colored systems are meant to feel like native redstone behavior, but split into independent color channels.
+Vanilla redstone is the red channel and stays vanilla.
 
-## Gameplay Behavior
-- Same color connects and transmits together.
-- Different colors do not merge into one shared line.
-- Repeaters and comparators work in their matching color network.
-- Vanilla redstone remains its own channel.
-
-This makes compact, parallel logic builds much easier and cleaner.
+## How It Behaves
+- Parts of the same color connect and transmit signals like vanilla redstone, with the same strength, timing and rules.
+- Dust of different colors never connects or passes signals to each other, not even through solid blocks.
+- Repeaters, comparators and torches work inside their own color.
+- Vanilla redstone dust bridges between colors, but every step costs one signal level like normal dust.
 
 ## Crafting
-All recipes follow vanilla-style progression, but with colored ingredients/results.
+All recipes follow vanilla progression, with colored ingredients and results, and show up in the recipe book.
 
-### Colored Dust (8x)
-`r = redstone dust`, `x = dye`
-```text
-rrr
-rxr
-rrr
-```
-
-### Colored Dust -> Redstone Dust
-`1 colored dust -> 1 redstone dust`
-
-### Block of Colored Redstone
-`x = matching colored dust`
-```text
-xxx
-xxx
-xxx
-```
-
-### Block -> Dust
-`1 colored block -> 9 matching colored dust`
-
-### Colored Torch
-`x = matching colored dust`, `s = stick`
-```text
-x
-s
-```
-
-### Colored Repeater
-Vanilla repeater layout with colored torches as the torch ingredient.
-
-### Colored Comparator
-Vanilla comparator layout with colored torches as the torch ingredient.
+| Result | Recipe |
+|---|---|
+| 8 Colored Dust | 8 redstone dust around 1 dye |
+| 1 Redstone Dust | 1 colored dust |
+| Block of Colored Redstone | 9 matching colored dust |
+| 9 Colored Dust | 1 matching block |
+| Colored Torch | matching colored dust above a stick |
+| Colored Repeater | vanilla repeater recipe with colored torches |
+| Colored Comparator | vanilla comparator recipe with colored torches |
 
 ## Installation
-1. Install Minecraft 26.4
-2. Install Fabric Loader or NeoForge
-3. Fabric only: install Fabric API
-4. Place `Colorful Redstone` in your `mods` folder
+1. Install Minecraft and Fabric Loader or NeoForge.
+2. Install the libraries from the table above.
+3. Put the Colorful Redstone jar into your `mods` folder.
 
-## Modpack Policy
+## Building
+Check out the branch of the Minecraft version you need and run `./gradlew build`. The jars appear in `fabric/build/libs` and `neoforge/build/libs`.
+
+## Modpacks
 You may include Colorful Redstone in modpacks.
 
-## Issue Reporting
-If you find a bug, include:
-- Minecraft version
-- Loader + loader version
-- Mod version
-- Steps to reproduce
-- Log/crash report (if available)
+## Reporting Bugs
+Please include the Minecraft version, the loader and its version, the mod version, steps to reproduce, and the log or crash report if there is one.
+
+## License
+[MIT](LICENSE)
