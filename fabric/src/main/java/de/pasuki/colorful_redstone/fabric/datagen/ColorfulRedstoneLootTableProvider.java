@@ -69,11 +69,10 @@ public class ColorfulRedstoneLootTableProvider implements DataProvider {
         entries.add(entry);
         pool.add("entries", entries);
 
-        JsonArray conditions = new JsonArray();
+        // 26.3 renamed the pool field to "condition" and the type key, the old format is silently ignored.
         JsonObject survivesExplosion = new JsonObject();
-        survivesExplosion.addProperty("condition", "minecraft:survives_explosion");
-        conditions.add(survivesExplosion);
-        pool.add("conditions", conditions);
+        survivesExplosion.addProperty("type", "minecraft:survives_explosion");
+        pool.add("condition", survivesExplosion);
 
         pools.add(pool);
         root.add("pools", pools);
